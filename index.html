@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QLISHAS DAYY</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fff5f5;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            margin-top: 20px;
+        }
+
+        h1 { color: #ff4d4d; text-align: center; }
+        
+        .main-message {
+            text-align: center;
+            font-size: 1.1em;
+            margin-bottom: 40px;
+            line-height: 1.8;
+            min-height: 80px;
+            color: #555;
+            font-style: italic;
+        }
+
+        /* Floating Music Button */
+        #music-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #ff4d4d;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 77, 77, 0.4);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s;
+        }
+
+        #music-toggle:hover { transform: scale(1.1); }
+        .playing { animation: pulse 1.5s infinite; }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 77, 77, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 77, 77, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 77, 77, 0); }
+        }
+
+        .photo-section {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .photo-frame {
+            width: 100%;
+            height: auto;
+            background-color: #fce4ec;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            border: 5px solid #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .caption {
+            font-weight: 500;
+            color: #666;
+            display: block;
+            padding: 0 15px;
+        }
+
+        .interaction-box {
+            text-align: center;
+            border-top: 2px solid #ffe6e6;
+            padding-top: 40px;
+            margin-top: 50px;
+            min-height: 250px;
+            position: relative;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            background-color: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        #chup-btn {
+            position: relative;
+            transition: all 0.15s ease;
+        }
+
+        #response-message {
+            margin-top: 50px;
+            font-weight: bold;
+            font-size: 1.4em;
+            color: #ff4d4d;
+            min-height: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <button id="music-toggle" onclick="toggleMusic()">❤️</button>
+    <audio id="birthday-song" loop>
+        <source src="C:\Users\Dell\Desktop\qlishas day 2\song.mps.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <h1>Happiest Birthday Qlisha</h1>
+        
+        <div class="main-message" id="typewriter-text"></div>
+
+        <div class="photo-section">
+            <div class="photo-frame"><img src="photo1.jpg" alt="Memory 1"></div>
+            <span class="caption">So this is my favourite picture of us from where it all started our androon day. Forever will be a grateful memory.11/11</span>
+        </div>
+
+        <div class="photo-section">
+            <div class="photo-frame"><img src="photo2.jpg" alt="Memory 2"></div>
+            <span class="caption">Our second androon day, androon har dafa special hi rha hai jb bhi tum mere sath huyi ho androon me MaShaAllah.</span>
+        </div>
+
+        <div class="photo-section">
+            <div class="photo-frame"><img src="photo3.jpg" alt="Memory 3"></div>
+            <span class="caption">Ye jagah aur hum spread ne tou har dafa chass krayi hai(Dubara chlo yar spread) </span>
+        </div>
+
+        <div class="photo-section">
+            <div class="photo-frame"><img src="photo4.jpg" alt="Memory 4"></div>
+            <span class="caption">Humesha aap k nakhray uthaon ga jee aur ese hi chup chap aap ko sunta rhun ga jee FOREVER GREATEFUL FOR HAVING YOU</span>
+        </div>
+
+        <div class="photo-section">
+            <div class="photo-frame"><img src="photo5.jpg" alt="Memory 5"></div>
+            <span class="caption">Ese hi humesha mere sath bakchodi krti rho aur khush rho tere sath bakchodi krna acha lgta hai hum ko</span>
+        </div>
+
+        <div class="interaction-box" id="game-area">
+            <h2>Kis ki cutie ho?</h2>
+            
+            <div class="btn-container">
+                <button class="btn" onclick="celebrate()">Yuki</button>
+                <button class="btn" id="chup-btn" onclick="sadMessage()">Chup ho</button>
+            </div>
+
+            <div id="response-message"></div>
+        </div>
+    </div>
+
+    <script>
+        const chupBtn = document.getElementById('chup-btn');
+        const responseDiv = document.getElementById('response-message');
+        const audio = document.getElementById('birthday-song');
+        const musicBtn = document.getElementById('music-toggle');
+
+        // 1. Typewriter Logic (Speed changed from 50ms to 30ms for faster display)
+        const message = "Happiest birthday alisha, I want you to enjoy your day its been more than 2 years we ve been together aur MaShaAllah humara bond is one jis ko me kbhi zindagi me sochun ga aur kahun ga damn koi thi jis me mere sath meri uni ligfe ko asan bnaya tum itni talented ho MaShaAllah tum kuch bhi kr skti ho MaShaAllah bht smart ho krna chaho har cheez kr skti ho i still rmr 2024 wala september where it all started 10/10 day thank you for everything mene tumhqri birthday ka bht wait kiya hai koi ho ya na ho me hu ga tumhari birthday celebrate krne k liye tumhqra hi nae eik tarha se mera bhi day FOREVER GRATEFUL FOR THIS HOMIE.Thank you for being a part of my life couldn't be more grateful in terms of support.Words can't describe what you mean to me alisha.Har cheez me bakchodi krne se sath rehne tk aur i am sure jb hum kahin hoon he apni life me aur sochein ge is time period ko hassein ge.Thank you for everything alisha when i am writing this i am having tears in my eyes.Thank you for all those memories I can't explain in words how much you mean to me tum wo lrki ho jo apna bhool k bakiyon ka sochti jo aur ye hi cheez alisha makes you the strongest women out there i am soo proud of you tumhara cgpa 4 by 4 aya soo soo proud of my family loves you and I AM GRATEFUL FOR HAVING YOU.THANK YOU QLISHAA JEE ❤️";
+        let i = 0;
+        function typeWriter() {
+            if (i < message.length) {
+                document.getElementById("typewriter-text").innerHTML += message.charAt(i);
+                i++;
+                setTimeout(typeWriter, 30); 
+            }
+        }
+        window.onload = typeWriter;
+
+        // 2. Music Logic
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play();
+                musicBtn.classList.add('playing');
+                musicBtn.innerText = '🎵';
+            } else {
+                audio.pause();
+                musicBtn.classList.remove('playing');
+                musicBtn.innerText = '❤️';
+            }
+        }
+
+        // 3. Yuki Celebration (Confetti)
+        function celebrate() {
+            responseDiv.innerText = "BILKUL SAE JAWAB CUTIE PATOOTIE❤️";
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.8 },
+                colors: ['#ff4d4d', '#ffffff', '#ffccd5']
+            });
+        }
+
+        // 4. Chup Ho Message
+        function sadMessage() {
+            responseDiv.innerText = "Qbdullah must be crying somewhere 😢";
+        }
+
+        // 5. Dodging Logic
+        chupBtn.addEventListener('mouseover', function() {
+            const x = Math.random() * 200 - 100;
+            const y = Math.random() * 100 - 50;
+            chupBtn.style.transform = `translate(${x}px, ${y}px)`;
+        });
+
+        document.getElementById('game-area').addEventListener('mouseleave', () => {
+            chupBtn.style.transform = `translate(0, 0)`;
+        });
+    </script>
+
+</body>
+</html>
